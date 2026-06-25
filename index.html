@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PakBodyCare | The Best Pakistani Body Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           GLOBAL VARIABLES & RESET
+           ========================================= */
+        :root {
+            --dz-orange: #f85606;
+            --dz-orange-hover: #d34804;
+            --dz-bg: #f5f5f5;
+            --dz-text-main: #212121;
+            --dz-text-muted: #9e9e9e;
+            --dz-border: #e2e2e2;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dz-bg);
+            color: var(--dz-text-main);
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; }
+
+        /* =========================================
+           TOP BAR & HEADER
+           ========================================= */
+        .top-bar {
+            background-color: var(--dz-bg);
+            font-size: 12px;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .top-bar a {
+            color: var(--dz-text-main);
+            margin-right: 15px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .top-bar a:hover { color: var(--dz-orange); }
+        .top-bar .orange-text { color: var(--dz-orange); font-weight: 500; }
+
+        .main-header {
+            background-color: #ffffff;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .logo-text {
+            color: var(--dz-orange);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            text-decoration: none !important;
+        }
+        .search-container {
+            display: flex;
+            width: 100%;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 2px solid var(--dz-orange);
+        }
+        .search-input {
+            border: none;
+            padding: 10px 15px;
+            width: 100%;
+            outline: none;
+            font-size: 14px;
+        }
+        .search-btn {
+            background-color: var(--dz-orange);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .search-btn:hover { background-color: var(--dz-orange-hover); }
+        .cart-icon {
+            font-size: 24px;
+            color: var(--dz-orange);
+            cursor: pointer;
+            position: relative;
+        }
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background: #ff0000;
+            color: white;
+            border-radius: 50%;
+            font-size: 10px;
+            padding: 2px 6px;
+            font-weight: bold;
+        }
+
+        /* =========================================
+           HERO BANNER
+           ========================================= */
+        .hero-banner {
+            background: linear-gradient(135deg, #ff9a44 0%, #fc6076 100%);
+            border-radius: 8px;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .hero-banner h2 { font-weight: 700; margin-bottom: 10px; }
+
+        /* =========================================
+           SIDEBAR FILTERS
+           ========================================= */
+        .sidebar {
+            background: white;
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        .sidebar h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--dz-border);
+            padding-bottom: 10px;
+        }
+        .filter-group { margin-bottom: 25px; }
+        .form-check-label { font-size: 14px; color: var(--dz-text-main); cursor: pointer; }
+        .form-check-input:checked {
+            background-color: var(--dz-orange);
+            border-color: var(--dz-orange);
+        }
+
+        /* =========================================
+           PRODUCT GRID & CARDS
+           ========================================= */
+        .product-grid-title {
+            font-size: 22px;
+            color: #444;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+        .product-card {
+            background: #fff;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 20px;
+            transition: box-shadow 0.2s, transform 0.2s;
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid transparent;
+        }
+        .product-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            border: 1px solid var(--dz-border);
+        }
+        .product-img-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; /* 1:1 Aspect Ratio */
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .product-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-brand {
+            font-size: 12px;
+            color: var(--dz-text-muted);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .product-title {
+            font-size: 14px;
+            color: var(--dz-text-main);
+            line-height: 1.4;
+            height: 40px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            margin-bottom: 8px;
+        }
+        .product-price {
+            font-size: 18px;
+            color: var(--dz-orange);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        .product-old-price {
+            font-size: 12px;
+            color: var(--dz-text-muted);
+            text-decoration: line-through;
+            margin-bottom: 8px;
+        }
+        .rating {
+            font-size: 12px;
+            color: #f5a623;
+            margin-bottom: 10px;
+        }
+        .buy-btn {
+            background: var(--dz-orange);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 8px;
+            border-radius: 2px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: auto;
+            transition: background 0.3s;
+        }
+        .buy-btn:hover { background: var(--dz-orange-hover); }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        .footer {
+            background-color: #2e2e54;
+            color: #fff;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+        .footer h4 { font-size: 16px; margin-bottom: 20px; color: #fff; }
+        .footer ul { list-style: none; padding: 0; }
+        .footer ul li { margin-bottom: 10px; }
+        .footer ul li a { color: #bbb; text-decoration: none; font-size: 14px; }
+        .footer ul li a:hover { color: #fff; }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .search-container { margin-top: 15px; }
+            .sidebar { margin-bottom: 20px; }
+            .hero-banner { padding: 30px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar d-none d-md-block">
+        <div class="container d-flex justify-content-between">
+            <div>
+                <a href="#" class="orange-text">Save More on App</a>
+                <a href="#">Become a Seller</a>
+                <a href="#">Customer Care</a>
+                <a href="#">Track my Order</a>
+            </div>
+            <div>
+                <a href="#">Login</a>
+                <a href="#">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-6 col-md-3">
+                    <a href="#" class="logo-text">PakBodyCare.</a>
+                </div>
+                <div class="col-12 col-md-7 mt-3 mt-md-0">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search for lotions, scrubs, soaps in Pakistan...">
+                        <button class="search-btn" onclick="triggerSearch()"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2 text-end d-none d-md-block">
+                    <div class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="hero-banner">
+                    <h2>Authentic Pakistani Body Care</h2>
+                    <p>Discover 100% genuine body products from Conatural, Saeed Ghani, Herbion & more.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-3 col-md-4">
+                <div class="sidebar">
+                    <div class="filter-group">
+                        <h5>Categories</h5>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Lotion" id="catLotion">
+                            <label class="form-check-label" for="catLotion">Body Lotions & Creams</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Soap" id="catSoap">
+                            <label class="form-check-label" for="catSoap">Soaps & Beauty Bars</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Scrub" id="catScrub">
+                            <label class="form-check-label" for="catScrub">Body Scrubs</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Wash" id="catWash">
+                            <label class="form-check-label" for="catWash">Body Washes</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h5>Brands</h5>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Conatural" id="brandConatural">
+                            <label class="form-check-label" for="brandConatural">Conatural</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Saeed Ghani" id="brandSaeed">
+                            <label class="form-check-label" for="brandSaeed">Saeed Ghani</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="Herbion" id="brandHerbion">
+                            <label class="form-check-label" for="brandHerbion">Herbion Naturals</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox" type="checkbox" value="SkinWhite" id="brandSkinWhite">
+                            <label class="form-check-label" for="brandSkinWhite">SkinWhite</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-9 col-md-8">
+                <h3 class="product-grid-title">Just For You</h3>
+                <div class="row" id="productGrid">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">How to Buy</a></li>
+                        <li><a href="#">Corporate & Bulk Purchasing</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h4>PakBodyCare</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Digital Payments</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 text-md-end text-start mt-4 mt-md-0">
+                    <h4>Supported Brands</h4>
+                    <p style="color: #bbb; font-size: 14px;">
+                        We route you directly to the official stores of Conatural, Saeed Ghani, Herbion, and SkinWhite to ensure 100% authentic purchases. All links open securely.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Comprehensive Product Database
+        const products = [
+            // Conatural Products
+            { id: 1, name: "Moisturising Body Lotion - 200ml", brand: "Conatural", category: "Lotion", price: 1150, oldPrice: 1350, rating: 4.8, reviews: 142, link: "https://conaturalintl.com/collections/body" },
+            { id: 2, name: "Ultra Body Butter - 135g", brand: "Conatural", category: "Lotion", price: 1780, oldPrice: 2000, rating: 4.9, reviews: 89, link: "https://conaturalintl.com/collections/body" },
+            { id: 3, name: "Better Than Ubtan Face & Body Scrub", brand: "Conatural", category: "Scrub", price: 3045, oldPrice: 3500, rating: 4.7, reviews: 310, link: "https://conaturalintl.com/collections/body" },
+            { id: 4, name: "Forest Noir Hand & Body Wash", brand: "Conatural", category: "Wash", price: 1553, oldPrice: 2070, rating: 4.6, reviews: 55, link: "https://conaturalintl.com/collections/body" },
+            { id: 5, name: "Organic Coconut Oil - 120ml", brand: "Conatural", category: "Oil", price: 1110, oldPrice: 1250, rating: 4.8, reviews: 201, link: "https://conaturalintl.com/collections/body" },
+            
+            // Saeed Ghani Products
+            { id: 6, name: "Goat Milk Soap - 75g", brand: "Saeed Ghani", category: "Soap", price: 180, oldPrice: 220, rating: 4.7, reviews: 4500, link: "https://saeedghani.pk/collections/best-sellers" },
+            { id: 7, name: "Sandal Soap - 150g", brand: "Saeed Ghani", category: "Soap", price: 380, oldPrice: 420, rating: 4.6, reviews: 2400, link: "https://saeedghani.pk/collections/best-sellers" },
+            { id: 8, name: "Pure Glycerin - 50ml", brand: "Saeed Ghani", category: "Lotion", price: 220, oldPrice: 250, rating: 4.8, reviews: 3200, link: "https://saeedghani.pk/collections/best-sellers" },
+            { id: 9, name: "Apricot Face & Body Scrub - 150g", brand: "Saeed Ghani", category: "Scrub", price: 480, oldPrice: 550, rating: 4.5, reviews: 890, link: "https://saeedghani.pk/collections/best-sellers" },
+            { id: 10, name: "No Crack Foot Care Cream", brand: "Saeed Ghani", category: "Lotion", price: 450, oldPrice: 500, rating: 4.7, reviews: 1200, link: "https://saeedghani.pk/collections/best-sellers" },
+            { id: 11, name: "Husn-E-Yousuf Beauty Cream", brand: "Saeed Ghani", category: "Lotion", price: 450, oldPrice: 450, rating: 4.4, reviews: 670, link: "https://saeedghani.pk/collections/best-sellers" },
+            { id: 12, name: "Multani Mud Powder - 100g", brand: "Saeed Ghani", category: "Scrub", price: 320, oldPrice: 400, rating: 4.9, reviews: 5000, link: "https://saeedghani.pk/collections/best-sellers" },
+
+            // Herbion Products
+            { id: 13, name: "Seaweed Body Wash - Paraben Free", brand: "Herbion", category: "Wash", price: 500, oldPrice: 650, rating: 4.6, reviews: 215, link: "https://pk.herbion.com/" },
+            { id: 14, name: "Anti-crack Moisturizing Foot Cream", brand: "Herbion", category: "Lotion", price: 650, oldPrice: 750, rating: 4.5, reviews: 340, link: "https://pk.herbion.com/" },
+            { id: 15, name: "Plum Body Wash - Organic Formula", brand: "Herbion", category: "Wash", price: 500, oldPrice: 600, rating: 4.7, reviews: 180, link: "https://pk.herbion.com/" },
+            { id: 16, name: "Seaweed Skin Whitening Cream", brand: "Herbion", category: "Lotion", price: 225, oldPrice: 300, rating: 4.3, reviews: 420, link: "https://pk.herbion.com/" },
+
+            // SkinWhite Products
+            { id: 17, name: "Goat Milk Lotion - Almond & Honey", brand: "SkinWhite", category: "Lotion", price: 600, oldPrice: 700, rating: 4.5, reviews: 310, link: "https://www.skincarepakistan.com/" },
+            { id: 18, name: "Korean Glass Beauty Bar", brand: "SkinWhite", category: "Soap", price: 200, oldPrice: 250, rating: 4.6, reviews: 520, link: "https://www.skincarepakistan.com/" },
+            { id: 19, name: "Trouble Spots Beauty Bar", brand: "SkinWhite", category: "Soap", price: 180, oldPrice: 220, rating: 4.4, reviews: 110, link: "https://www.skincarepakistan.com/" },
+            { id: 20, name: "Pretty Gold Magic Whitening Body Lotion", brand: "SkinWhite", category: "Lotion", price: 850, oldPrice: 1000, rating: 4.2, reviews: 85, link: "https://www.skincarepakistan.com/" }
+        ];
+
+        // Format Currency Function
+        const formatPrice = (price) => {
+            return `Rs. ${price.toLocaleString()}`;
+        };
+
+        // Render Stars Function
+        const renderStars = (rating) => {
+            let stars = '';
+            for(let i = 1; i <= 5; i++) {
+                if(i <= Math.floor(rating)) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if(i === Math.ceil(rating) && !Number.isInteger(rating)) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            return stars;
+        };
+
+        // Generate dynamic placeholder images (so it works 100% on a single file without external assets)
+        const generateImageUrl = (name, brand) => {
+            const colors = {
+                "Conatural": "e3f2fd/1565c0",
+                "Saeed Ghani": "e8f5e9/2e7d32",
+                "Herbion": "fff3e0/e65100",
+                "SkinWhite": "fce4ec/c2185b"
+            };
+            const colorCombo = colors[brand] || "f3f4f6/374151";
+            const shortName = name.split(" ").slice(0, 2).join("+");
+            return `https://placehold.co/400x400/${colorCombo}?text=${brand}%5Cn${shortName}`;
+        };
+
+        // Main Render Function
+        const renderProducts = (data) => {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = ''; // Clear existing
+
+            if(data.length === 0) {
+                grid.innerHTML = `<div class="col-12 text-center py-5">
+                    <h5 class="text-muted">No products found matching your filters.</h5>
+                </div>`;
+                return;
+            }
+
+            data.forEach(product => {
+                const discount = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+                
+                // Clicking takes them to official website
+                const cardHtml = `
+                    <div class="col-6 col-md-6 col-lg-4 mb-3">
+                        <a href="${product.link}" target="_blank" class="product-card">
+                            <div class="product-img-wrapper">
+                                <img src="${generateImageUrl(product.name, product.brand)}" alt="${product.name}" class="product-img">
+                            </div>
+                            <div class="product-brand">${product.brand}</div>
+                            <div class="product-title">${product.name}</div>
+                            <div class="product-price">${formatPrice(product.price)}</div>
+                            <div class="product-old-price">${formatPrice(product.oldPrice)} <span class="text-dark ms-1">-${discount}%</span></div>
+                            <div class="rating">
+                                ${renderStars(product.rating)} <span class="text-muted ms-1">(${product.reviews})</span>
+                            </div>
+                            <button class="buy-btn">Buy at Official Store</button>
+                        </a>
+                    </div>
+                `;
+                grid.innerHTML += cardHtml;
+            });
+        };
+
+        // Filtering Logic
+        const filterProducts = () => {
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+            const checkedBoxes = document.querySelectorAll('.filter-checkbox:checked');
+            
+            let selectedCategories = [];
+            let selectedBrands = [];
+
+            checkedBoxes.forEach(box => {
+                const val = box.value;
+                if(["Lotion", "Soap", "Scrub", "Wash"].includes(val)) {
+                    selectedCategories.push(val);
+                } else {
+                    selectedBrands.push(val);
+                }
+            });
+
+            const filteredData = products.filter(product => {
+                // Search condition
+                const matchesSearch = product.name.toLowerCase().includes(searchVal) || product.brand.toLowerCase().includes(searchVal);
+                // Category condition
+                const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(product.category);
+                // Brand condition
+                const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(product.brand);
+
+                return matchesSearch && matchesCategory && matchesBrand;
+            });
+
+            renderProducts(filteredData);
+        };
+
+        // Event Listeners
+        document.querySelectorAll('.filter-checkbox').forEach(box => {
+            box.addEventListener('change', filterProducts);
+        });
+
+        document.getElementById('searchInput').addEventListener('keyup', filterProducts);
+
+        const triggerSearch = () => { filterProducts(); };
+
+        // Initialize App
+        window.onload = () => {
+            renderProducts(products); // Render all initially
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
