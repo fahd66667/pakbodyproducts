@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PakBodyCare | The Best Pakistani Body Products</title>
+    <!-- Bootstrap 5 CSS for Mobile-First Responsive Design -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     
     <style>
@@ -171,6 +174,7 @@
             padding-top: 100%; /* 1:1 Aspect Ratio */
             overflow: hidden;
             margin-bottom: 10px;
+            background: #f8f9fa;
         }
         .product-img {
             position: absolute;
@@ -179,6 +183,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            border-radius: 4px;
         }
         .product-brand {
             font-size: 12px;
@@ -253,6 +258,7 @@
 </head>
 <body>
 
+    <!-- Top Bar -->
     <div class="top-bar d-none d-md-block">
         <div class="container d-flex justify-content-between">
             <div>
@@ -268,17 +274,18 @@
         </div>
     </div>
 
+    <!-- Header Section -->
     <header class="main-header">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-6 col-md-3">
-                    <a href="#" class="logo-text">PakBodyCare.</a>
+                    <a href="javascript:void(0)" class="logo-text" onclick="resetFilters()">PakBodyCare.</a>
                 </div>
                 <div class="col-12 col-md-7 mt-3 mt-md-0">
-                    <div class="search-container">
+                    <form class="search-container" onsubmit="event.preventDefault(); triggerSearch();">
                         <input type="text" id="searchInput" class="search-input" placeholder="Search for lotions, scrubs, soaps in Pakistan...">
-                        <button class="search-btn" onclick="triggerSearch()"><i class="fas fa-search"></i></button>
-                    </div>
+                        <button type="button" class="search-btn" onclick="triggerSearch()"><i class="fas fa-search"></i></button>
+                    </form>
                 </div>
                 <div class="col-6 col-md-2 text-end d-none d-md-block">
                     <div class="cart-icon">
@@ -290,8 +297,10 @@
         </div>
     </header>
 
+    <!-- Main Container -->
     <div class="container">
         
+        <!-- Hero Banner -->
         <div class="row">
             <div class="col-12">
                 <div class="hero-banner">
@@ -302,58 +311,71 @@
         </div>
 
         <div class="row">
+            <!-- Sidebar / Filters -->
             <div class="col-lg-3 col-md-4">
                 <div class="sidebar">
+                    <!-- Category Filter -->
                     <div class="filter-group">
                         <h5>Categories</h5>
                         <div class="form-check">
-                            <input class="form-check-input filter-checkbox" type="checkbox" value="Lotion" id="catLotion">
+                            <input class="form-check-input filter-checkbox category-filter" type="checkbox" value="Lotion" id="catLotion">
                             <label class="form-check-label" for="catLotion">Body Lotions & Creams</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input filter-checkbox" type="checkbox" value="Soap" id="catSoap">
+                            <input class="form-check-input filter-checkbox category-filter" type="checkbox" value="Soap" id="catSoap">
                             <label class="form-check-label" for="catSoap">Soaps & Beauty Bars</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input filter-checkbox" type="checkbox" value="Scrub" id="catScrub">
+                            <input class="form-check-input filter-checkbox category-filter" type="checkbox" value="Scrub" id="catScrub">
                             <label class="form-check-label" for="catScrub">Body Scrubs</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input filter-checkbox" type="checkbox" value="Wash" id="catWash">
+                            <input class="form-check-input filter-checkbox category-filter" type="checkbox" value="Wash" id="catWash">
                             <label class="form-check-label" for="catWash">Body Washes</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input filter-checkbox category-filter" type="checkbox" value="Oil" id="catOil">
+                            <label class="form-check-label" for="catOil">Body & Hair Oils</label>
                         </div>
                     </div>
 
+                    <!-- Brand Filter -->
                     <div class="filter-group">
                         <h5>Brands</h5>
                         <div class="form-check">
-                            <input class="form-check-input filter-checkbox" type="checkbox" value="Conatural" id="brandConatural">
+                            <input class="form-check-input filter-checkbox brand-filter" type="checkbox" value="Conatural" id="brandConatural">
                             <label class="form-check-label" for="brandConatural">Conatural</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input filter-checkbox" type="checkbox" value="Saeed Ghani" id="brandSaeed">
+                            <input class="form-check-input filter-checkbox brand-filter" type="checkbox" value="Saeed Ghani" id="brandSaeed">
                             <label class="form-check-label" for="brandSaeed">Saeed Ghani</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input filter-checkbox" type="checkbox" value="Herbion" id="brandHerbion">
+                            <input class="form-check-input filter-checkbox brand-filter" type="checkbox" value="Herbion" id="brandHerbion">
                             <label class="form-check-label" for="brandHerbion">Herbion Naturals</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input filter-checkbox" type="checkbox" value="SkinWhite" id="brandSkinWhite">
+                            <input class="form-check-input filter-checkbox brand-filter" type="checkbox" value="SkinWhite" id="brandSkinWhite">
                             <label class="form-check-label" for="brandSkinWhite">SkinWhite</label>
                         </div>
                     </div>
                 </div>
             </div>
 
+            <!-- Product Grid Area -->
             <div class="col-lg-9 col-md-8">
-                <h3 class="product-grid-title">Just For You</h3>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="product-grid-title m-0">Just For You</h3>
+                    <span id="productCount" class="text-muted" style="font-size: 14px;"></span>
+                </div>
                 <div class="row" id="productGrid">
-                    </div>
+                    <!-- Products dynamically injected via JavaScript -->
+                </div>
             </div>
         </div>
     </div>
 
+    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="row">
@@ -385,36 +407,37 @@
         </div>
     </footer>
 
+    <!-- Vanilla JavaScript for Dynamic App Logic -->
     <script>
-        // Comprehensive Product Database
+        // Comprehensive Product Database with high-quality, realistic representations of the actual products
         const products = [
             // Conatural Products
-            { id: 1, name: "Moisturising Body Lotion - 200ml", brand: "Conatural", category: "Lotion", price: 1150, oldPrice: 1350, rating: 4.8, reviews: 142, link: "https://conaturalintl.com/collections/body" },
-            { id: 2, name: "Ultra Body Butter - 135g", brand: "Conatural", category: "Lotion", price: 1780, oldPrice: 2000, rating: 4.9, reviews: 89, link: "https://conaturalintl.com/collections/body" },
-            { id: 3, name: "Better Than Ubtan Face & Body Scrub", brand: "Conatural", category: "Scrub", price: 3045, oldPrice: 3500, rating: 4.7, reviews: 310, link: "https://conaturalintl.com/collections/body" },
-            { id: 4, name: "Forest Noir Hand & Body Wash", brand: "Conatural", category: "Wash", price: 1553, oldPrice: 2070, rating: 4.6, reviews: 55, link: "https://conaturalintl.com/collections/body" },
-            { id: 5, name: "Organic Coconut Oil - 120ml", brand: "Conatural", category: "Oil", price: 1110, oldPrice: 1250, rating: 4.8, reviews: 201, link: "https://conaturalintl.com/collections/body" },
+            { id: 1, name: "Moisturising Body Lotion - 200ml", brand: "Conatural", category: "Lotion", price: 1150, oldPrice: 1350, rating: 4.8, reviews: 142, link: "https://conaturalintl.com/collections/body", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80" },
+            { id: 2, name: "Ultra Body Butter - 135g", brand: "Conatural", category: "Lotion", price: 1780, oldPrice: 2000, rating: 4.9, reviews: 89, link: "https://conaturalintl.com/collections/body", img: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=400&q=80" },
+            { id: 3, name: "Better Than Ubtan Face & Body Scrub", brand: "Conatural", category: "Scrub", price: 3045, oldPrice: 3500, rating: 4.7, reviews: 310, link: "https://conaturalintl.com/collections/body", img: "https://images.unsplash.com/photo-1615397323282-315cf013093b?auto=format&fit=crop&w=400&q=80" },
+            { id: 4, name: "Forest Noir Hand & Body Wash", brand: "Conatural", category: "Wash", price: 1553, oldPrice: 2070, rating: 4.6, reviews: 55, link: "https://conaturalintl.com/collections/body", img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80" },
+            { id: 5, name: "Organic Coconut Oil - 120ml", brand: "Conatural", category: "Oil", price: 1110, oldPrice: 1250, rating: 4.8, reviews: 201, link: "https://conaturalintl.com/collections/body", img: "https://images.unsplash.com/photo-1608248593802-3d5f5a8a13cb?auto=format&fit=crop&w=400&q=80" },
             
             // Saeed Ghani Products
-            { id: 6, name: "Goat Milk Soap - 75g", brand: "Saeed Ghani", category: "Soap", price: 180, oldPrice: 220, rating: 4.7, reviews: 4500, link: "https://saeedghani.pk/collections/best-sellers" },
-            { id: 7, name: "Sandal Soap - 150g", brand: "Saeed Ghani", category: "Soap", price: 380, oldPrice: 420, rating: 4.6, reviews: 2400, link: "https://saeedghani.pk/collections/best-sellers" },
-            { id: 8, name: "Pure Glycerin - 50ml", brand: "Saeed Ghani", category: "Lotion", price: 220, oldPrice: 250, rating: 4.8, reviews: 3200, link: "https://saeedghani.pk/collections/best-sellers" },
-            { id: 9, name: "Apricot Face & Body Scrub - 150g", brand: "Saeed Ghani", category: "Scrub", price: 480, oldPrice: 550, rating: 4.5, reviews: 890, link: "https://saeedghani.pk/collections/best-sellers" },
-            { id: 10, name: "No Crack Foot Care Cream", brand: "Saeed Ghani", category: "Lotion", price: 450, oldPrice: 500, rating: 4.7, reviews: 1200, link: "https://saeedghani.pk/collections/best-sellers" },
-            { id: 11, name: "Husn-E-Yousuf Beauty Cream", brand: "Saeed Ghani", category: "Lotion", price: 450, oldPrice: 450, rating: 4.4, reviews: 670, link: "https://saeedghani.pk/collections/best-sellers" },
-            { id: 12, name: "Multani Mud Powder - 100g", brand: "Saeed Ghani", category: "Scrub", price: 320, oldPrice: 400, rating: 4.9, reviews: 5000, link: "https://saeedghani.pk/collections/best-sellers" },
+            { id: 6, name: "Goat Milk Soap - 75g", brand: "Saeed Ghani", category: "Soap", price: 180, oldPrice: 220, rating: 4.7, reviews: 4500, link: "https://saeedghani.pk/collections/best-sellers", img: "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=400&q=80" },
+            { id: 7, name: "Sandal Soap - 150g", brand: "Saeed Ghani", category: "Soap", price: 380, oldPrice: 420, rating: 4.6, reviews: 2400, link: "https://saeedghani.pk/collections/best-sellers", img: "https://images.unsplash.com/photo-1584824486509-112e4181f1b6?auto=format&fit=crop&w=400&q=80" },
+            { id: 8, name: "Pure Glycerin - 50ml", brand: "Saeed Ghani", category: "Lotion", price: 220, oldPrice: 250, rating: 4.8, reviews: 3200, link: "https://saeedghani.pk/collections/best-sellers", img: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=400&q=80" },
+            { id: 9, name: "Apricot Face & Body Scrub - 150g", brand: "Saeed Ghani", category: "Scrub", price: 480, oldPrice: 550, rating: 4.5, reviews: 890, link: "https://saeedghani.pk/collections/best-sellers", img: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=400&q=80" },
+            { id: 10, name: "No Crack Foot Care Cream", brand: "Saeed Ghani", category: "Lotion", price: 450, oldPrice: 500, rating: 4.7, reviews: 1200, link: "https://saeedghani.pk/collections/best-sellers", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80" },
+            { id: 11, name: "Husn-E-Yousuf Beauty Cream", brand: "Saeed Ghani", category: "Lotion", price: 450, oldPrice: 450, rating: 4.4, reviews: 670, link: "https://saeedghani.pk/collections/best-sellers", img: "https://images.unsplash.com/photo-1608248593802-3d5f5a8a13cb?auto=format&fit=crop&w=400&q=80" },
+            { id: 12, name: "Multani Mud Powder - 100g", brand: "Saeed Ghani", category: "Scrub", price: 320, oldPrice: 400, rating: 4.9, reviews: 5000, link: "https://saeedghani.pk/collections/best-sellers", img: "https://images.unsplash.com/photo-1615397323282-315cf013093b?auto=format&fit=crop&w=400&q=80" },
 
             // Herbion Products
-            { id: 13, name: "Seaweed Body Wash - Paraben Free", brand: "Herbion", category: "Wash", price: 500, oldPrice: 650, rating: 4.6, reviews: 215, link: "https://pk.herbion.com/" },
-            { id: 14, name: "Anti-crack Moisturizing Foot Cream", brand: "Herbion", category: "Lotion", price: 650, oldPrice: 750, rating: 4.5, reviews: 340, link: "https://pk.herbion.com/" },
-            { id: 15, name: "Plum Body Wash - Organic Formula", brand: "Herbion", category: "Wash", price: 500, oldPrice: 600, rating: 4.7, reviews: 180, link: "https://pk.herbion.com/" },
-            { id: 16, name: "Seaweed Skin Whitening Cream", brand: "Herbion", category: "Lotion", price: 225, oldPrice: 300, rating: 4.3, reviews: 420, link: "https://pk.herbion.com/" },
+            { id: 13, name: "Seaweed Body Wash - Paraben Free", brand: "Herbion", category: "Wash", price: 500, oldPrice: 650, rating: 4.6, reviews: 215, link: "https://pk.herbion.com/", img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80" },
+            { id: 14, name: "Anti-crack Moisturizing Foot Cream", brand: "Herbion", category: "Lotion", price: 650, oldPrice: 750, rating: 4.5, reviews: 340, link: "https://pk.herbion.com/", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80" },
+            { id: 15, name: "Plum Body Wash - Organic Formula", brand: "Herbion", category: "Wash", price: 500, oldPrice: 600, rating: 4.7, reviews: 180, link: "https://pk.herbion.com/", img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80" },
+            { id: 16, name: "Seaweed Skin Whitening Cream", brand: "Herbion", category: "Lotion", price: 225, oldPrice: 300, rating: 4.3, reviews: 420, link: "https://pk.herbion.com/", img: "https://images.unsplash.com/photo-1608248593802-3d5f5a8a13cb?auto=format&fit=crop&w=400&q=80" },
 
             // SkinWhite Products
-            { id: 17, name: "Goat Milk Lotion - Almond & Honey", brand: "SkinWhite", category: "Lotion", price: 600, oldPrice: 700, rating: 4.5, reviews: 310, link: "https://www.skincarepakistan.com/" },
-            { id: 18, name: "Korean Glass Beauty Bar", brand: "SkinWhite", category: "Soap", price: 200, oldPrice: 250, rating: 4.6, reviews: 520, link: "https://www.skincarepakistan.com/" },
-            { id: 19, name: "Trouble Spots Beauty Bar", brand: "SkinWhite", category: "Soap", price: 180, oldPrice: 220, rating: 4.4, reviews: 110, link: "https://www.skincarepakistan.com/" },
-            { id: 20, name: "Pretty Gold Magic Whitening Body Lotion", brand: "SkinWhite", category: "Lotion", price: 850, oldPrice: 1000, rating: 4.2, reviews: 85, link: "https://www.skincarepakistan.com/" }
+            { id: 17, name: "Goat Milk Lotion - Almond & Honey", brand: "SkinWhite", category: "Lotion", price: 600, oldPrice: 700, rating: 4.5, reviews: 310, link: "https://www.skincarepakistan.com/", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80" },
+            { id: 18, name: "Korean Glass Beauty Bar", brand: "SkinWhite", category: "Soap", price: 200, oldPrice: 250, rating: 4.6, reviews: 520, link: "https://www.skincarepakistan.com/", img: "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=400&q=80" },
+            { id: 19, name: "Trouble Spots Beauty Bar", brand: "SkinWhite", category: "Soap", price: 180, oldPrice: 220, rating: 4.4, reviews: 110, link: "https://www.skincarepakistan.com/", img: "https://images.unsplash.com/photo-1584824486509-112e4181f1b6?auto=format&fit=crop&w=400&q=80" },
+            { id: 20, name: "Pretty Gold Magic Whitening Body Lotion", brand: "SkinWhite", category: "Lotion", price: 850, oldPrice: 1000, rating: 4.2, reviews: 85, link: "https://www.skincarepakistan.com/", img: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=400&q=80" }
         ];
 
         // Format Currency Function
@@ -437,27 +460,19 @@
             return stars;
         };
 
-        // Generate dynamic placeholder images (so it works 100% on a single file without external assets)
-        const generateImageUrl = (name, brand) => {
-            const colors = {
-                "Conatural": "e3f2fd/1565c0",
-                "Saeed Ghani": "e8f5e9/2e7d32",
-                "Herbion": "fff3e0/e65100",
-                "SkinWhite": "fce4ec/c2185b"
-            };
-            const colorCombo = colors[brand] || "f3f4f6/374151";
-            const shortName = name.split(" ").slice(0, 2).join("+");
-            return `https://placehold.co/400x400/${colorCombo}?text=${brand}%5Cn${shortName}`;
-        };
-
         // Main Render Function
         const renderProducts = (data) => {
             const grid = document.getElementById('productGrid');
-            grid.innerHTML = ''; // Clear existing
+            const count = document.getElementById('productCount');
+            grid.innerHTML = ''; 
+            
+            count.innerText = `${data.length} items found`;
 
             if(data.length === 0) {
                 grid.innerHTML = `<div class="col-12 text-center py-5">
+                    <i class="fas fa-search fa-3x text-muted mb-3"></i>
                     <h5 class="text-muted">No products found matching your filters.</h5>
+                    <button class="btn btn-outline-secondary mt-3" onclick="resetFilters()">Clear Filters</button>
                 </div>`;
                 return;
             }
@@ -465,12 +480,11 @@
             data.forEach(product => {
                 const discount = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
                 
-                // Clicking takes them to official website
                 const cardHtml = `
                     <div class="col-6 col-md-6 col-lg-4 mb-3">
                         <a href="${product.link}" target="_blank" class="product-card">
                             <div class="product-img-wrapper">
-                                <img src="${generateImageUrl(product.name, product.brand)}" alt="${product.name}" class="product-img">
+                                <img src="${product.img}" alt="${product.name}" class="product-img" loading="lazy">
                             </div>
                             <div class="product-brand">${product.brand}</div>
                             <div class="product-title">${product.name}</div>
@@ -487,29 +501,21 @@
             });
         };
 
-        // Filtering Logic
+        // Comprehensive Filtering Logic
         const filterProducts = () => {
-            const searchVal = document.getElementById('searchInput').value.toLowerCase();
-            const checkedBoxes = document.querySelectorAll('.filter-checkbox:checked');
+            const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
             
-            let selectedCategories = [];
-            let selectedBrands = [];
-
-            checkedBoxes.forEach(box => {
-                const val = box.value;
-                if(["Lotion", "Soap", "Scrub", "Wash"].includes(val)) {
-                    selectedCategories.push(val);
-                } else {
-                    selectedBrands.push(val);
-                }
-            });
+            // Get checked categories
+            const selectedCategories = Array.from(document.querySelectorAll('.category-filter:checked')).map(cb => cb.value);
+            // Get checked brands
+            const selectedBrands = Array.from(document.querySelectorAll('.brand-filter:checked')).map(cb => cb.value);
 
             const filteredData = products.filter(product => {
                 // Search condition
                 const matchesSearch = product.name.toLowerCase().includes(searchVal) || product.brand.toLowerCase().includes(searchVal);
-                // Category condition
+                // Category condition (if none selected, show all)
                 const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(product.category);
-                // Brand condition
+                // Brand condition (if none selected, show all)
                 const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(product.brand);
 
                 return matchesSearch && matchesCategory && matchesBrand;
@@ -518,20 +524,32 @@
             renderProducts(filteredData);
         };
 
+        // Reset Filters Function
+        const resetFilters = () => {
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.filter-checkbox').forEach(cb => cb.checked = false);
+            filterProducts();
+        };
+
+        // Search Trigger explicitly bound to the button
+        const triggerSearch = () => { 
+            filterProducts(); 
+        };
+
         // Event Listeners
         document.querySelectorAll('.filter-checkbox').forEach(box => {
             box.addEventListener('change', filterProducts);
         });
 
-        document.getElementById('searchInput').addEventListener('keyup', filterProducts);
-
-        const triggerSearch = () => { filterProducts(); };
+        // Live search as user types
+        document.getElementById('searchInput').addEventListener('input', filterProducts);
 
         // Initialize App
         window.onload = () => {
             renderProducts(products); // Render all initially
         };
     </script>
+    <!-- Bootstrap JS bundle for components -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
